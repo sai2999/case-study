@@ -1,0 +1,115 @@
+2026-08-06T00:59:07.364+05:30  WARN 60480 --- [JOB-SERVICE] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h15s390ms35µs).
+2026-08-06T10:38:59.146+05:30  WARN 60480 --- [JOB-SERVICE] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=9h39m56s146ms356µs999ns).
+2026-08-06T10:43:49.330+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T10:43:49.435+05:30  WARN 60480 --- [JOB-SERVICE] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m20s254ms663µs900ns).
+2026-08-06T10:48:49.336+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T10:53:50.713+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T11:28:41.433+05:30  WARN 60480 --- [JOB-SERVICE] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=32m50s252ms745µs900ns).
+2026-08-06T11:31:11.147+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T11:36:11.123+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T11:41:11.138+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T11:46:11.150+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T11:51:11.166+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T11:56:11.172+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T12:01:12.399+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T12:06:12.408+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T12:11:12.398+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T12:16:12.407+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T12:22:49.866+05:30  WARN 60480 --- [JOB-SERVICE] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m6s83ms640µs800ns).
+2026-08-06T12:24:30.049+05:30  WARN 60480 --- [JOB-SERVICE] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m40s188ms141µs600ns).
+2026-08-06T12:25:59.021+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T12:30:59.034+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T12:35:59.044+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T12:40:59.053+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T12:45:59.071+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T12:51:41.243+05:30  WARN 60480 --- [JOB-SERVICE] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m40s784ms164µs500ns).
+2026-08-06T12:52:09.858+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T12:57:09.871+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T13:02:09.879+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T13:07:09.894+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T13:13:58.015+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T13:35:24.856+05:30  WARN 60480 --- [JOB-SERVICE] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=23m43s309ms668µs400ns).
+2026-08-06T13:40:23.212+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T13:45:23.211+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T13:47:07.155+05:30  INFO 60480 --- [JOB-SERVICE] [http-nio-8081-exec-10] c.e.Jobservice.Controller.JobController  : Received request to fetch jobs for Employer ID: 2
+2026-08-06T13:47:07.157+05:30  INFO 60480 --- [JOB-SERVICE] [http-nio-8081-exec-10] c.example.Jobservice.Service.JobService  : Fetching jobs for Employer ID: 2
+2026-08-06T13:47:07.234+05:30 DEBUG 60480 --- [JOB-SERVICE] [http-nio-8081-exec-10] org.hibernate.SQL                        : select j1_0.job_id,j1_0.company,j1_0.contact_email,j1_0.description,j1_0.employer_id,j1_0.experience,j1_0.job_title,j1_0.location,j1_0.notice_period,j1_0.salary,j1_0.skills,j1_0.status from jobs j1_0 where j1_0.employer_id=?
+2026-08-06T13:47:07.388+05:30  INFO 60480 --- [JOB-SERVICE] [http-nio-8081-exec-1] c.e.Jobservice.Controller.JobController  : Received request to fetch jobs for Employer ID: 2
+2026-08-06T13:47:07.388+05:30  INFO 60480 --- [JOB-SERVICE] [http-nio-8081-exec-1] c.example.Jobservice.Service.JobService  : Fetching jobs for Employer ID: 2
+2026-08-06T13:47:07.397+05:30 DEBUG 60480 --- [JOB-SERVICE] [http-nio-8081-exec-1] org.hibernate.SQL                        : select j1_0.job_id,j1_0.company,j1_0.contact_email,j1_0.description,j1_0.employer_id,j1_0.experience,j1_0.job_title,j1_0.location,j1_0.notice_period,j1_0.salary,j1_0.skills,j1_0.status from jobs j1_0 where j1_0.employer_id=?
+2026-08-06T13:50:23.217+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T13:50:49.530+05:30  INFO 60480 --- [JOB-SERVICE] [http-nio-8081-exec-3] c.e.Jobservice.Controller.JobController  : Received request to fetch job with ID: 4
+2026-08-06T13:50:49.530+05:30  INFO 60480 --- [JOB-SERVICE] [http-nio-8081-exec-3] c.example.Jobservice.Service.JobService  : Fetching job with ID: 4
+2026-08-06T13:50:49.564+05:30 DEBUG 60480 --- [JOB-SERVICE] [http-nio-8081-exec-3] org.hibernate.SQL                        : select j1_0.job_id,j1_0.company,j1_0.contact_email,j1_0.description,j1_0.employer_id,j1_0.experience,j1_0.job_title,j1_0.location,j1_0.notice_period,j1_0.salary,j1_0.skills,j1_0.status from jobs j1_0 where j1_0.job_id=?
+2026-08-06T13:55:23.228+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T14:00:23.232+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T14:05:23.246+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T14:10:23.251+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T14:15:23.274+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T14:20:23.290+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T14:25:23.306+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T14:30:23.323+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T14:35:23.335+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T14:40:23.345+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T14:45:23.349+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T14:50:23.357+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T14:55:23.364+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T15:00:23.371+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T15:05:23.372+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T15:10:23.377+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T15:15:23.385+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T15:20:23.398+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T15:25:23.407+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T15:27:40.412+05:30  WARN 60480 --- [JOB-SERVICE] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m13s347ms886µs600ns).
+2026-08-06T15:32:06.759+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T15:37:06.763+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T15:42:06.764+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T15:47:06.776+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T15:52:06.783+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T15:57:06.789+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T16:02:06.801+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T16:07:06.811+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T16:12:06.820+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T16:17:06.833+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T16:18:23.598+05:30  WARN 60480 --- [JOB-SERVICE] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m12s423ms937µs500ns).
+2026-08-06T16:22:54.763+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T16:27:54.769+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T16:32:54.778+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T16:37:54.793+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T16:42:54.801+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T16:47:54.807+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T16:52:54.822+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T16:57:54.889+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T17:02:54.892+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T17:07:54.906+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T17:12:54.910+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T17:17:54.919+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T17:22:54.934+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T17:27:54.945+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T17:32:54.945+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T17:34:19.701+05:30  WARN 60480 --- [JOB-SERVICE] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m19s415ms585µs800ns).
+2026-08-06T17:38:44.227+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T17:43:44.239+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T17:48:44.255+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T17:53:44.260+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T17:58:44.277+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T18:03:44.297+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T18:08:44.303+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T18:13:44.316+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T18:18:44.330+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T18:23:44.347+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T18:27:44.382+05:30  WARN 60480 --- [JOB-SERVICE] [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m28s90ms651µs600ns).
+2026-08-06T18:29:38.044+05:30  INFO 60480 --- [JOB-SERVICE] [AsyncResolver-bootstrap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-08-06T18:33:14.661+05:30  INFO 60480 --- [JOB-SERVICE] [RMI TCP Connection(1613)-127.0.0.1] inMXBeanRegistrar$SpringApplicationAdmin : Application shutdown requested.
+2026-08-06T18:33:14.791+05:30  INFO 60480 --- [JOB-SERVICE] [RMI TCP Connection(1613)-127.0.0.1] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application JOB-SERVICE with eureka with status DOWN
+2026-08-06T18:33:14.794+05:30  INFO 60480 --- [JOB-SERVICE] [RMI TCP Connection(1613)-127.0.0.1] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1786021394793, current=DOWN, previous=UP]
+2026-08-06T18:33:14.800+05:30  INFO 60480 --- [JOB-SERVICE] [DiscoveryClient-InstanceInfoReplicator-0] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_JOB-SERVICE/inlen8520088251.corp.capgemini.com:JOB-SERVICE:8081: registering service...
+2026-08-06T18:33:14.850+05:30  INFO 60480 --- [JOB-SERVICE] [DiscoveryClient-InstanceInfoReplicator-0] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_JOB-SERVICE/inlen8520088251.corp.capgemini.com:JOB-SERVICE:8081 - registration status: 204
+2026-08-06T18:33:15.291+05:30  INFO 60480 --- [JOB-SERVICE] [RMI TCP Connection(1613)-127.0.0.1] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-08-06T18:33:15.380+05:30  INFO 60480 --- [JOB-SERVICE] [RMI TCP Connection(1613)-127.0.0.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-08-06T18:33:15.407+05:30  INFO 60480 --- [JOB-SERVICE] [RMI TCP Connection(1613)-127.0.0.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-08-06T18:33:15.412+05:30  INFO 60480 --- [JOB-SERVICE] [RMI TCP Connection(1613)-127.0.0.1] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2026-08-06T18:33:18.430+05:30  WARN 60480 --- [JOB-SERVICE] [DiscoveryClient-0] c.netflix.discovery.TimedSupervisorTask  : task supervisor shutting down, can't accept the task
+2026-08-06T18:33:18.443+05:30  INFO 60480 --- [JOB-SERVICE] [RMI TCP Connection(1613)-127.0.0.1] com.netflix.discovery.DiscoveryClient    : Unregistering ...
+2026-08-06T18:33:18.471+05:30  INFO 60480 --- [JOB-SERVICE] [RMI TCP Connection(1613)-127.0.0.1] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_JOB-SERVICE/inlen8520088251.corp.capgemini.com:JOB-SERVICE:8081 - deregister  status: 200
+2026-08-06T18:33:18.582+05:30  INFO 60480 --- [JOB-SERVICE] [RMI TCP Connection(1613)-127.0.0.1] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient
