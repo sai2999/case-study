@@ -1,0 +1,170 @@
+package com.online_advertisement.Category.Controller;
+
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.online_advertisement.Controller.CategoryController;
+import com.online_advertisement.DTO.CategoryRequest;
+import com.online_advertisement.DTO.CategoryResponse;
+import com.online_advertisement.Service.CategoryService;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.List;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@WebMvcTest(CategoryController.class)
+class CategoryControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockBean
+    private CategoryService categoryService;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @Test
+    void testAddCategory() throws Exception {
+
+        CategoryRequest request = new CategoryRequest();
+        request.setCategoryName("Electronics");
+        request.setProductName("Laptop");
+        request.setDescription("Gaming Laptop");
+        request.setProductId(101L);
+
+        CategoryResponse response = new CategoryResponse(
+                1L,
+                101L,
+                "Laptop",
+                "Electronics",
+                "Gaming Laptop"
+        );
+
+        when(categoryService.addCategory(any(CategoryRequest.class)))
+                .thenReturn(response);
+
+        mockMvc.perform(post("/api/categories")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.statusCode").value(201))
+                .andExpect(jsonPath("$.message")
+                        .value("Category Created Successfully"))
+                .andExpect(jsonPath("$.data.categoryId").value(1))
+                .andExpect(jsonPath("$.data.productName")
+                        .value("Laptop"));
+    }
+
+    @Test
+    void testGetCategory() throws Exception {
+
+        CategoryResponse response = new CategoryResponse(
+                1L,
+                101L,
+                "Laptop",
+                "Electronics",
+                "Gaming Laptop"
+        );
+
+        when(categoryService.getCategory(1L))
+                .thenReturn(response);
+
+        mockMvc.perform(get("/api/categories/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.statusCode").value(200))
+                .andExpect(jsonPath("$.message").value("Success"))
+                .andExpect(jsonPath("$.data.categoryId").value(1))
+                .andExpect(jsonPath("$.data.productName")
+                        .value("Laptop"));
+    }
+
+    @Test
+    void testGetAllCategories() throws Exception {
+
+        CategoryResponse response1 = new CategoryResponse(
+                1L,
+                101L,
+                "Laptop",
+                "Electronics",
+                "Gaming Laptop"
+        );
+
+        CategoryResponse response2 = new CategoryResponse(
+                2L,
+                102L,
+                "Mobile",
+                "Electronics",
+                "Smart Phone"
+        );
+
+        when(categoryService.getAllCategories())
+                .thenReturn(List.of(response1, response2));
+
+        mockMvc.perform(get("/api/categories"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.statusCode").value(200))
+                .andExpect(jsonPath("$.data.length()").value(2));
+    }
+
+    @Test
+    void testUpdateCategory() throws Exception {
+
+        CategoryRequest request = new CategoryRequest();
+        request.setCategoryName("Electronics");
+        request.setProductName("Updated Laptop");
+        request.setDescription("Updated Description");
+        request.setProductId(101L);
+
+        CategoryResponse response = new CategoryResponse(
+                1L,
+                101L,
+                "Updated Laptop",
+                "Electronics",
+                "Updated Description"
+        );
+
+        when(categoryService.updateCategory(
+                eq(1L),
+                any(CategoryRequest.class)))
+                .thenReturn(response);
+
+        mockMvc.perform(put("/api/categories/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.statusCode").value(200))
+                .andExpect(jsonPath("$.message")
+                        .value("Category Updated Successfully"))
+                .andExpect(jsonPath("$.data.productName")
+                        .value("Updated Laptop"));
+    }
+
+    @Test
+    void testDeleteCategory() throws Exception {
+
+        doNothing().when(categoryService)
+                .deleteCategory(1L);
+
+        mockMvc.perform(delete("/api/categories/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.statusCode").value(200))
+                .andExpect(jsonPath("$.message")
+                        .value("Category Deleted Successfully"));
+    }
+}

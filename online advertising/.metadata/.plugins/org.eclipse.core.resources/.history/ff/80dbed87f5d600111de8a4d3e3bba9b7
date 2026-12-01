@@ -1,0 +1,109 @@
+package com.online_advertisement.Ad.Controller;
+
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.online_advertisement.Controller.AdvertisementController;
+import com.online_advertisement.DTO.AdvertisementRequest;
+import com.online_advertisement.DTO.AdvertisementResponse;
+import com.online_advertisement.Entity.AdStatus;
+import com.online_advertisement.Service.AdvertisementService;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.List;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@WebMvcTest(AdvertisementController.class)
+class AdvertisementControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockBean
+    private AdvertisementService advertisementService;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+  
+    
+    @Test
+    void testUpdateAd() throws Exception {
+        AdvertisementRequest request = new AdvertisementRequest();
+        request.setAdTitle("Updated Mobile");
+        request.setDescription("Updated Description");
+        request.setPrice(15000.0);
+        request.setUserId(1L);
+
+        // 🟩 FIX: Using structural fields from your DTO model class
+        AdvertisementResponse response = new AdvertisementResponse();
+        response.setAdId(1L);
+        response.setAdTitle("Updated Mobile"); // 👈 Changed from setTitle to setAdTitle
+        response.setDescription("Updated Description");
+        response.setPrice(15000.0);
+        response.setUserId(1L);
+        response.setAdStatus(AdStatus.NEW);
+        response.setPostedDate(java.time.LocalDate.now());
+
+        when(advertisementService.updateAd(
+                eq(1L),
+                any(AdvertisementRequest.class)))
+                .thenReturn(response);
+
+        mockMvc.perform(put("/api/advertisements/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andDo(org.springframework.test.web.servlet.result.MockMvcResultHandlers.print())
+                .andExpect(status().isOk())
+                // 🟩 FIX: Assert against the true properties inside your DTO model mapping
+                .andExpect(jsonPath("$.adTitle").value("Updated Mobile")) 
+                .andExpect(jsonPath("$.adStatus").value("NEW"))
+                .andExpect(jsonPath("$.description").value("Updated Description"));
+    }
+
+    @Test
+    void testPostAd() throws Exception {
+        AdvertisementRequest request = new AdvertisementRequest();
+        request.setAdTitle("Mobile");
+        request.setDescription("New Mobile for Sale");
+        request.setPrice(10000.0);
+        request.setUserId(1L);
+
+        // 🟩 FIX: Fully initializing properties
+        AdvertisementResponse response = new AdvertisementResponse();
+        response.setAdId(1L);
+        response.setAdTitle("Mobile");
+        response.setDescription("New Mobile for Sale");
+        response.setPrice(10000.0);
+        response.setUserId(1L);
+        response.setAdStatus(AdStatus.NEW);
+        response.setPostedDate(java.time.LocalDate.now());
+
+        when(advertisementService.postAd(any(AdvertisementRequest.class)))
+                .thenReturn(response);
+
+        mockMvc.perform(post("/api/advertisements")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andDo(org.springframework.test.web.servlet.result.MockMvcResultHandlers.print())
+                .andExpect(status().isCreated()) // Or use isOk() if your controller returns 200 OK
+                .andExpect(jsonPath("$.adTitle").value("Mobile"))
+                .andExpect(jsonPath("$.adStatus").value("NEW"))
+                .andExpect(jsonPath("$.description").value("New Mobile for Sale"));
+    }
+
+}

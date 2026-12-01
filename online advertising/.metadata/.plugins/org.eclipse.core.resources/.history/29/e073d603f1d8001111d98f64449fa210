@@ -1,0 +1,5 @@
+package com.online_advertisement.Config;
+
+public class WebConfig {
+
+}

@@ -1,0 +1,278 @@
+package com.online_advertisement.Ad.Service;
+
+
+import com.online_advertisement.DTO.AdvertisementRequest;
+import com.online_advertisement.DTO.AdvertisementResponse;
+import com.online_advertisement.Entity.AdStatus;
+import com.online_advertisement.Entity.Advertisement;
+import com.online_advertisement.Exception.AdNotFoundException;
+import com.online_advertisement.Repository.AdvertisementRepository;
+import com.online_advertisement.Service.AdvertisementService;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class AdvertisementServiceTest {
+
+    @Mock
+    private AdvertisementRepository advertisementRepository;
+
+    @InjectMocks
+    private AdvertisementService advertisementService;
+
+    private Advertisement advertisement;
+    private AdvertisementRequest request;
+
+    @BeforeEach
+    void setUp() {
+
+        request = new AdvertisementRequest();
+        request.setAdTitle("Mobile Ad");
+        request.setUserId(1L);
+        request.setUserName("Sahitya");
+        request.setCategoryId(1L);
+        request.setCategoryName("Electronics");
+        request.setProductName("iPhone");
+        request.setDescription("iPhone 15");
+        request.setPrice(50000.0);
+
+        advertisement = new Advertisement();
+        advertisement.setAdId(1L);
+        advertisement.setAdTitle("Mobile Ad");
+        advertisement.setUserId(1L);
+        advertisement.setUserName("Sahitya");
+        advertisement.setCategoryId(1L);
+        advertisement.setCategoryName("Electronics");
+        advertisement.setProductName("iPhone");
+        advertisement.setDescription("iPhone 15");
+        advertisement.setPrice(50000.0);
+        advertisement.setAdStatus(AdStatus.NEW);
+        advertisement.setPostedDate(LocalDate.now());
+    }
+
+    @Test
+    void testPostAd() {
+
+        when(advertisementRepository.save(any(Advertisement.class)))
+                .thenReturn(advertisement);
+
+        AdvertisementResponse response =
+                advertisementService.postAd(request);
+
+        assertNotNull(response);
+        assertEquals(1L, response.getAdId());
+
+        verify(advertisementRepository, times(1))
+                .save(any(Advertisement.class));
+    }
+
+    @Test
+    void testUpdateAd() {
+
+        when(advertisementRepository.findById(1L))
+                .thenReturn(Optional.of(advertisement));
+
+        when(advertisementRepository.save(any(Advertisement.class)))
+                .thenReturn(advertisement);
+
+        AdvertisementResponse response =
+                advertisementService.updateAd(1L, request);
+
+        assertNotNull(response);
+        assertEquals("Mobile Ad", response.getAdTitle());
+
+        verify(advertisementRepository).findById(1L);
+        verify(advertisementRepository).save(any());
+    }
+
+    @Test
+    void testUpdateAd_NotFound() {
+
+        when(advertisementRepository.findById(1L))
+                .thenReturn(Optional.empty());
+
+        assertThrows(
+                AdNotFoundException.class,
+                () -> advertisementService.updateAd(1L, request));
+    }
+
+    @Test
+    void testDeleteAd() {
+
+        when(advertisementRepository.findById(1L))
+                .thenReturn(Optional.of(advertisement));
+
+        doNothing().when(advertisementRepository)
+                .delete(advertisement);
+
+        advertisementService.deleteAd(1L);
+
+        verify(advertisementRepository).delete(advertisement);
+    }
+
+    @Test
+    void testDeleteAd_NotFound() {
+
+        when(advertisementRepository.findById(1L))
+                .thenReturn(Optional.empty());
+
+        assertThrows(
+                AdNotFoundException.class,
+                () -> advertisementService.deleteAd(1L));
+    }
+
+    @Test
+    void testViewAd() {
+
+        when(advertisementRepository.findById(1L))
+                .thenReturn(Optional.of(advertisement));
+
+        AdvertisementResponse response =
+                advertisementService.viewAd(1L);
+
+        assertNotNull(response);
+        assertEquals(1L, response.getAdId());
+    }
+
+    @Test
+    void testViewAd_NotFound() {
+
+        when(advertisementRepository.findById(1L))
+                .thenReturn(Optional.empty());
+
+        assertThrows(
+                AdNotFoundException.class,
+                () -> advertisementService.viewAd(1L));
+    }
+
+    @Test
+    void testViewAllAds() {
+
+        when(advertisementRepository.findAll())
+                .thenReturn(Arrays.asList(advertisement));
+
+        List<AdvertisementResponse> responses =
+                advertisementService.viewAllAds();
+
+        assertEquals(1, responses.size());
+    }
+
+    @Test
+    void testSearchAdvertisement() {
+
+        when(advertisementRepository.findAll())
+                .thenReturn(Arrays.asList(advertisement));
+
+        List<AdvertisementResponse> responses =
+                advertisementService.searchAdvertisement("mobile");
+
+        assertEquals(1, responses.size());
+    }
+
+    @Test
+    void testSearchAdvertisement_NoResult() {
+
+        when(advertisementRepository.findAll())
+                .thenReturn(Arrays.asList(advertisement));
+
+        List<AdvertisementResponse> responses =
+                advertisementService.searchAdvertisement("laptop");
+
+        assertTrue(responses.isEmpty());
+    }
+
+    @Test
+    void testGetAdvertisementsByUserId() {
+
+        when(advertisementRepository.findByUserId(1L))
+                .thenReturn(Arrays.asList(advertisement));
+
+        List<AdvertisementResponse> responses =
+                advertisementService.getAdvertisementsByUserId(1L);
+
+        assertEquals(1, responses.size());
+    }
+
+    @Test
+    void testGetAdvertisementsByUserId_Empty() {
+
+        when(advertisementRepository.findByUserId(1L))
+                .thenReturn(Collections.emptyList());
+
+        List<AdvertisementResponse> responses =
+                advertisementService.getAdvertisementsByUserId(1L);
+
+        assertTrue(responses.isEmpty());
+    }
+
+    @Test
+    void testApproveAd() {
+
+        when(advertisementRepository.findById(1L))
+                .thenReturn(Optional.of(advertisement));
+
+        when(advertisementRepository.save(any(Advertisement.class)))
+                .thenReturn(advertisement);
+
+        AdvertisementResponse response =
+                advertisementService.approveAd(1L);
+
+        assertNotNull(response);
+
+        verify(advertisementRepository).save(any());
+    }
+
+    @Test
+    void testApproveAd_NotFound() {
+
+        when(advertisementRepository.findById(1L))
+                .thenReturn(Optional.empty());
+
+        assertThrows(
+                AdNotFoundException.class,
+                () -> advertisementService.approveAd(1L));
+    }
+
+    @Test
+    void testRejectAd() {
+
+        when(advertisementRepository.findById(1L))
+                .thenReturn(Optional.of(advertisement));
+
+        when(advertisementRepository.save(any(Advertisement.class)))
+                .thenReturn(advertisement);
+
+        AdvertisementResponse response =
+                advertisementService.rejectAd(1L);
+
+        assertNotNull(response);
+
+        verify(advertisementRepository).save(any());
+    }
+
+    @Test
+    void testRejectAd_NotFound() {
+
+        when(advertisementRepository.findById(1L))
+                .thenReturn(Optional.empty());
+
+        assertThrows(
+                AdNotFoundException.class,
+                () -> advertisementService.rejectAd(1L));
+    }
+}

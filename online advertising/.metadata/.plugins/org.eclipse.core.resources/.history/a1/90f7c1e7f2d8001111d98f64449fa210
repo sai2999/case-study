@@ -1,0 +1,257 @@
+package com.online_advertisement.Service;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import com.online_advertisement.DTO.AdvertisementRequest;
+import com.online_advertisement.DTO.AdvertisementResponse;
+
+import com.online_advertisement.Entity.AdStatus;
+import com.online_advertisement.Entity.Advertisement;
+import com.online_advertisement.Exception.AdNotFoundException;
+import com.online_advertisement.Repository.AdvertisementRepository;
+
+@Service
+public class AdvertisementService {
+
+    private final AdvertisementRepository advertisementRepository;
+
+    public AdvertisementService(
+            AdvertisementRepository advertisementRepository) {
+        this.advertisementRepository = advertisementRepository;
+    }
+
+    private static final Logger log =
+            LoggerFactory.getLogger(
+                    AdvertisementService.class);
+
+    // Post Advertisement
+    public AdvertisementResponse postAd(
+            AdvertisementRequest request) {
+
+        log.info("Posting new advertisement");
+
+        Advertisement advertisement = new Advertisement();
+
+        advertisement.setAdTitle(request.getAdTitle());
+        advertisement.setUserId(request.getUserId());
+        advertisement.setUserName(request.getUserName());
+        advertisement.setCategoryId(request.getCategoryId());
+        advertisement.setCategoryName(request.getCategoryName());
+        advertisement.setProductName(request.getProductName());
+        advertisement.setDescription(request.getDescription());
+        advertisement.setPrice(request.getPrice());
+        advertisement.setAdStatus(AdStatus.NEW);
+        advertisement.setPostedDate(LocalDate.now());
+
+        Advertisement savedAd =
+                advertisementRepository.save(advertisement);
+
+        log.info("Advertisement posted successfully. Id : {}",
+                savedAd.getAdId());
+
+        return mapToResponse(savedAd);
+    }
+
+    // Update Advertisement
+    public AdvertisementResponse updateAd(
+            Long adId,
+            AdvertisementRequest request) {
+
+        log.info("Updating advertisement with id : {}", adId);
+
+        Advertisement advertisement =
+                advertisementRepository.findById(adId)
+                        .orElseThrow(() -> {
+                            log.error("Advertisement not found : {}", adId);
+
+                            return new AdNotFoundException(
+                                    "Advertisement not found with id : "
+                                            + adId);
+                        });
+
+        advertisement.setAdTitle(request.getAdTitle());
+        advertisement.setCategoryId(request.getCategoryId());
+        advertisement.setCategoryName(request.getCategoryName());
+        advertisement.setProductName(request.getProductName());
+        advertisement.setDescription(request.getDescription());
+        advertisement.setPrice(request.getPrice());
+
+        Advertisement updatedAd =
+                advertisementRepository.save(advertisement);
+
+        log.info("Advertisement updated successfully");
+
+        return mapToResponse(updatedAd);
+    }
+
+    // Delete Advertisement
+    public void deleteAd(Long adId) {
+
+        log.info("Deleting advertisement with id : {}", adId);
+
+        Advertisement advertisement =
+                advertisementRepository.findById(adId)
+                        .orElseThrow(() -> {
+                            log.error("Advertisement not found : {}", adId);
+
+                            return new AdNotFoundException(
+                                    "Advertisement not found with id : "
+                                            + adId);
+                        });
+
+        advertisementRepository.delete(advertisement);
+
+        log.info("Advertisement deleted successfully");
+    }
+
+    // View Advertisement By Id
+    public AdvertisementResponse viewAd(Long adId) {
+
+        log.info("Fetching advertisement with id : {}", adId);
+
+        Advertisement advertisement =
+                advertisementRepository.findById(adId)
+                        .orElseThrow(() -> {
+                            log.error("Advertisement not found : {}", adId);
+
+                            return new AdNotFoundException(
+                                    "Advertisement not found with id : "
+                                            + adId);
+                        });
+
+        return mapToResponse(advertisement);
+    }
+
+    // View All Advertisements
+    public List<AdvertisementResponse> viewAllAds() {
+
+        log.info("Fetching all advertisements");
+
+        return advertisementRepository.findAll()
+                .stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
+    // Search Advertisement
+    public List<AdvertisementResponse> searchAdvertisement(
+            String keyword) {
+
+        log.info("Searching advertisements : {}", keyword);
+
+        return advertisementRepository.findAll()
+                .stream()
+                .filter(ad ->
+                        ad.getAdTitle().toLowerCase()
+                                .contains(keyword.toLowerCase())
+                                || ad.getCategoryName().toLowerCase()
+                                        .contains(keyword.toLowerCase())
+                                || ad.getProductName().toLowerCase()
+                                        .contains(keyword.toLowerCase())
+                                || ad.getDescription().toLowerCase()
+                                        .contains(keyword.toLowerCase()))
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
+    // Get Advertisements By User Id
+    public List<AdvertisementResponse> getAdvertisementsByUserId(
+            Long userId) {
+
+        log.info("Fetching advertisements for user id: {}", userId);
+
+        List<AdvertisementResponse> advertisements =
+                advertisementRepository.findByUserId(userId)
+                        .stream()
+                        .map(this::mapToResponse)
+                        .collect(Collectors.toList());
+
+        log.info(
+                "Successfully fetched {} advertisements for user id: {}",
+                advertisements.size(),
+                userId);
+
+        return advertisements;
+    }
+
+    // Approve Advertisement
+    public AdvertisementResponse approveAd(
+            Long adId) {
+
+        log.info("Approving advertisement with id: {}", adId);
+
+        Advertisement advertisement =
+                advertisementRepository.findById(adId)
+                        .orElseThrow(() -> {
+                            log.error(
+                                    "Advertisement not found with id: {}",
+                                    adId);
+
+                            return new AdNotFoundException(
+                                    "Advertisement not found with id: "
+                                            + adId);
+                        });
+
+        advertisement.setAdStatus(AdStatus.APPROVED);
+
+        Advertisement updatedAdvertisement =
+                advertisementRepository.save(advertisement);
+
+        log.info("Advertisement approved successfully");
+
+        return mapToResponse(updatedAdvertisement);
+    }
+
+    // Reject Advertisement
+    public AdvertisementResponse rejectAd(
+            Long adId) {
+
+        log.info("Rejecting advertisement with id: {}", adId);
+
+        Advertisement advertisement =
+                advertisementRepository.findById(adId)
+                        .orElseThrow(() -> {
+                            log.error(
+                                    "Advertisement not found with id: {}",
+                                    adId);
+
+                            return new AdNotFoundException(
+                                    "Advertisement not found with id: "
+                                            + adId);
+                        });
+
+        advertisement.setAdStatus(AdStatus.REJECTED);
+
+        Advertisement updatedAdvertisement =
+                advertisementRepository.save(advertisement);
+
+        log.info("Advertisement rejected successfully");
+
+        return mapToResponse(updatedAdvertisement);
+    }
+
+    private AdvertisementResponse mapToResponse(
+            Advertisement advertisement) {
+
+        return new AdvertisementResponse(
+                advertisement.getAdId(),
+                advertisement.getAdTitle(),
+                advertisement.getUserId(),
+                advertisement.getUserName(),
+                advertisement.getCategoryId(),
+                advertisement.getCategoryName(),
+                advertisement.getProductName(),
+                advertisement.getDescription(),
+                advertisement.getPrice(),
+                advertisement.getAdStatus(),
+                advertisement.getPostedDate(),
+                advertisement.getImageUrl());
+    }
+    
+    
+}

@@ -1,0 +1,206 @@
+package com.online_advertisement.Ad.Controller;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.online_advertisement.Controller.AdvertisementController;
+import com.online_advertisement.DTO.AdvertisementRequest;
+import com.online_advertisement.DTO.AdvertisementResponse;
+import com.online_advertisement.Service.AdvertisementService;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+
+import java.util.Arrays;
+import java.util.List;
+
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@WebMvcTest(AdvertisementController.class)
+class AdvertisementControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockBean
+    private AdvertisementService advertisementService;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    private AdvertisementResponse getResponse() {
+        AdvertisementResponse response = new AdvertisementResponse();
+        response.setAdId(1L);
+        response.setAdTitle("Mobile");
+        response.setDescription("iPhone");
+        response.setPrice(50000.0);
+        return response;
+    }
+
+    private AdvertisementRequest getRequest() {
+        AdvertisementRequest request = new AdvertisementRequest();
+        request.setAdTitle("Mobile");
+        request.setDescription("iPhone");
+        request.setPrice(50000.0);
+        return request;
+    }
+
+   
+
+    @Test
+    void testViewAd() throws Exception {
+
+        when(advertisementService.viewAd(1L))
+                .thenReturn(getResponse());
+
+        mockMvc.perform(get("/api/advertisements/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value(200))
+                .andExpect(jsonPath("$.message")
+                        .value("Advertisement retrieved successfully"));
+    }
+
+    @Test
+    void testViewAllAds() throws Exception {
+
+        List<AdvertisementResponse> advertisements =
+                Arrays.asList(getResponse());
+
+        when(advertisementService.viewAllAds())
+                .thenReturn(advertisements);
+
+        mockMvc.perform(get("/api/advertisements"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value(200));
+    }
+
+   
+
+    @Test
+    void testDeleteAd() throws Exception {
+
+        doNothing().when(advertisementService).deleteAd(1L);
+
+        mockMvc.perform(delete("/api/advertisements/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value(200))
+                .andExpect(jsonPath("$.message")
+                        .value("Advertisement deleted successfully"));
+    }
+
+    @Test
+    void testApproveAd() throws Exception {
+
+        when(advertisementService.approveAd(1L))
+                .thenReturn(getResponse());
+
+        mockMvc.perform(put("/api/advertisements/1/approve"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value(200))
+                .andExpect(jsonPath("$.message")
+                        .value("Advertisement approved successfully"));
+    }
+
+    @Test
+    void testRejectAd() throws Exception {
+
+        when(advertisementService.rejectAd(1L))
+                .thenReturn(getResponse());
+
+        mockMvc.perform(put("/api/advertisements/1/reject"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value(200))
+                .andExpect(jsonPath("$.message")
+                        .value("Advertisement rejected successfully"));
+    }
+
+    @Test
+    void testGetAdvertisementsByUserId() throws Exception {
+
+        List<AdvertisementResponse> advertisements =
+                Arrays.asList(getResponse());
+
+        when(advertisementService.getAdvertisementsByUserId(1L))
+                .thenReturn(advertisements);
+
+        mockMvc.perform(get("/api/advertisements/user/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value(200))
+                .andExpect(jsonPath("$.message")
+                        .value("Advertisements fetched successfully"));
+    }
+
+    @Test
+    void testGetAdvertisementsByUserId_InvalidId() throws Exception {
+
+        mockMvc.perform(get("/api/advertisements/user/0"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.message")
+                        .value("Invalid User Id"));
+    }
+
+    @Test
+    void testSearchAdvertisement() throws Exception {
+
+        List<AdvertisementResponse> advertisements =
+                Arrays.asList(getResponse());
+
+        when(advertisementService.searchAdvertisement("mobile"))
+                .thenReturn(advertisements);
+
+        mockMvc.perform(
+                        get("/api/advertisements/search")
+                                .param("keyword", "mobile"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value(200))
+                .andExpect(jsonPath("$.message")
+                        .value("Advertisements retrieved successfully"));
+    }
+    
+    @Test
+    void testPostAd() throws Exception {
+
+        AdvertisementResponse response = getResponse();
+
+        when(advertisementService.postAd(
+                any(AdvertisementRequest.class)))
+                .thenReturn(response);
+
+        mockMvc.perform(post("/api/advertisements")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(getRequest())))
+                .andDo(print())
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.status").value(201))
+                .andExpect(jsonPath("$.message")
+                        .value("Advertisement posted successfully"));
+    }
+    
+    @Test
+    void testUpdateAd() throws Exception {
+
+        AdvertisementRequest request = getRequest();
+
+        when(advertisementService.updateAd(
+                eq(1L),
+                any(AdvertisementRequest.class)))
+                .thenReturn(getResponse());
+
+        mockMvc.perform(put("/api/advertisements/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.statusCode").value(200))
+                .andExpect(jsonPath("$.message")
+                        .value("Advertisement updated successfully"));
+    }
+}
